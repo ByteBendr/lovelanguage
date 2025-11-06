@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>I Love You 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1a0520;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Animated gradient orbs background */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ff6b9d, #ff1744);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #c06c84, #f06292);
+            bottom: -80px;
+            right: -80px;
+            animation-delay: 5s;
+        }
+
+        .orb3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #ffd9e8, #ff80ab);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1);
+            }
+            33% { 
+                transform: translate(100px, -100px) scale(1.1);
+            }
+            66% { 
+                transform: translate(-100px, 100px) scale(0.9);
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkleAnim 3s ease-in-out infinite;
+            opacity: 0;
+            box-shadow: 0 0 10px white;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            padding: 50px 35px 45px;
+            border-radius: 35px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            position: relative;
+            z-index: 1;
+            animation: containerFadeIn 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: 500px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        @keyframes containerFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .emoji-top {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: floatEmoji 4s ease-in-out infinite;
+        }
+
+        @keyframes floatEmoji {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        h1 {
+            font-size: 56px;
+            background: linear-gradient(135deg, #ff1744 0%, #ff6b9d 50%, #c06c84 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            animation: textGlow 3s ease-in-out infinite;
+            line-height: 1.2;
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-word;
+            padding: 0 10px;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 23, 68, 0.4)); }
+            50% { filter: drop-shadow(0 0 30px rgba(255, 23, 68, 0.6)); }
+        }
+
+        .subtitle {
+            font-size: 17px;
+            color: #666;
+            font-weight: 500;
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+            animation: subtitleFade 1s ease-in 0.3s both;
+            min-height: 26px;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        @keyframes subtitleFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .language-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff1744 0%, #ff6b9d 100%);
+            color: white;
+            padding: 10px 26px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 20px;
+            box-shadow: 0 6px 20px rgba(255, 23, 68, 0.35);
+            animation: tagPop 0.5s ease 0.5s both;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes tagPop {
+            from { opacity: 0; transform: scale(0); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .divider {
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff6b9d, transparent);
+            margin: 28px auto;
+            border-radius: 2px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 18px 40px;
+            font-size: 17px;
+            background: linear-gradient(135deg, #ff1744 0%, #c06c84 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 30px rgba(255, 23, 68, 0.35);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 280px;
+            touch-action: manipulation;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(255, 23, 68, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .loading {
+            display: none;
+            font-size: 13px;
+            color: #999;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            font-size: 22px;
+            animation: heartFloat 5s ease-in infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+                transform: translateY(90vh) rotate(45deg) scale(1);
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(180deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 40px 28px 38px;
+                border-radius: 30px;
+            }
+            
+            h1 {
+                font-size: 48px;
+                min-height: 58px;
+            }
+
+            .emoji-top {
+                font-size: 48px;
+                margin-bottom: 12px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+                min-height: 24px;
+            }
+
+            .language-tag {
+                font-size: 15px;
+                padding: 9px 22px;
+                margin-top: 18px;
+            }
+
+            .divider {
+                margin: 24px auto;
+                width: 45px;
+            }
+            
+            button {
+                padding: 17px 35px;
+                font-size: 16px;
+                margin-top: 20px;
+            }
+
+            .orb1, .orb2, .orb3 {
+                filter: blur(60px);
+            }
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 35px 24px 33px;
+            }
+
+            h1 {
+                font-size: 42px;
+                min-height: 52px;
+            }
+
+            .emoji-top {
+                font-size: 42px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+            }
+
+            button {
+                font-size: 15px;
+                padding: 16px 30px;
+            }
+        }
+
+        /* Landscape mobile */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .container {
+                padding: 30px 40px 28px;
+            }
+
+            h1 {
+                font-size: 42px;
+                min-height: 50px;
+            }
+
+            .emoji-top {
+                font-size: 38px;
+                margin-bottom: 8px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+                margin-top: 6px;
+            }
+
+            .language-tag {
+                margin-top: 12px;
+                padding: 8px 20px;
+                font-size: 14px;
+            }
+
+            .divider {
+                margin: 18px auto;
+            }
+
+            button {
+                margin-top: 15px;
+                padding: 14px 35px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="container">
+        <div class="emoji-top">💝</div>
+        <h1 id="loveText">I Love You</h1>
+        <div class="language-tag" id="languageTag">🇬🇧 English</div>
+        <p class="subtitle" id="subtitle">and it means 'I Love You' in English</p>
+        <div class="divider"></div>
+        <button onclick="changeLanguage()" id="changeBtn">
+            <span>✨ Another Language</span>
+        </button>
+        <div class="loading" id="loading">Translating...</div>
+    </div>
+
+    <script>
+        const languages = [
+            { code: 'es', name: 'Spanish', emoji: '🇪🇸' },
+            { code: 'fr', name: 'French', emoji: '🇫🇷' },
+            { code: 'de', name: 'German', emoji: '🇩🇪' },
+            { code: 'it', name: 'Italian', emoji: '🇮🇹' },
+            { code: 'pt', name: 'Portuguese', emoji: '🇵🇹' },
+            { code: 'ru', name: 'Russian', emoji: '🇷🇺' },
+            { code: 'zh-CN', name: 'Chinese', emoji: '🇨🇳' },
+            { code: 'ja', name: 'Japanese', emoji: '🇯🇵' },
+            { code: 'ko', name: 'Korean', emoji: '🇰🇷' },
+            { code: 'ar', name: 'Arabic', emoji: '🌙' },
+            { code: 'el', name: 'Greek', emoji: '🇬🇷' },
+            { code: 'ro', name: 'Romanian', emoji: '🇷🇴' },
+            { code: 'pl', name: 'Polish', emoji: '🇵🇱' },
+            { code: 'nl', name: 'Dutch', emoji: '🇳🇱' },
+            { code: 'sv', name: 'Swedish', emoji: '🇸🇪' },
+            { code: 'no', name: 'Norwegian', emoji: '🇳🇴' },
+            { code: 'fi', name: 'Finnish', emoji: '🇫🇮' },
+            { code: 'tr', name: 'Turkish', emoji: '🇹🇷' },
+            { code: 'hi', name: 'Hindi', emoji: '🇮🇳' },
+            { code: 'bn', name: 'Bengali', emoji: '🇧🇩' },
+            { code: 'vi', name: 'Vietnamese', emoji: '🇻🇳' },
+            { code: 'th', name: 'Thai', emoji: '🇹🇭' },
+            { code: 'id', name: 'Indonesian', emoji: '🇮🇩' },
+            { code: 'tl', name: 'Filipino', emoji: '🇵🇭' },
+            { code: 'sw', name: 'Swahili', emoji: '🦁' },
+            { code: 'he', name: 'Hebrew', emoji: '🇮🇱' },
+            { code: 'is', name: 'Icelandic', emoji: '🇮🇸' },
+            { code: 'hu', name: 'Hungarian', emoji: '🇭🇺' },
+            { code: 'cs', name: 'Czech', emoji: '🇨🇿' },
+            { code: 'da', name: 'Danish', emoji: '🇩🇰' },
+            { code: 'uk', name: 'Ukrainian', emoji: '🇺🇦' },
+            { code: 'fa', name: 'Persian', emoji: '🇮🇷' },
+            { code: 'af', name: 'Afrikaans', emoji: '🇿🇦' },
+            { code: 'ms', name: 'Malay', emoji: '🇲🇾' }
+        ];
+
+        let currentIndex = -1;
+        let usedIndices = [];
+
+        function getRandomLanguage() {
+            if (usedIndices.length === languages.length) {
+                usedIndices = [];
+            }
+            
+            let availableIndices = [];
+            for (let i = 0; i < languages.length; i++) {
+                if (!usedIndices.includes(i) && i !== currentIndex) {
+                    availableIndices.push(i);
+                }
+            }
+            
+            const randomIndex = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+            usedIndices.push(randomIndex);
+            currentIndex = randomIndex;
+            
+            return languages[randomIndex];
+        }
+
+        async function translateText(targetLang) {
+            const text = 'I love you';
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                return data[0][0][0];
+            } catch (error) {
+                console.error('Translation error:', error);
+                return null;
+            }
+        }
+
+        async function changeLanguage() {
+            const lang = getRandomLanguage();
+            const loveText = document.getElementById('loveText');
+            const languageTag = document.getElementById('languageTag');
+            const subtitle = document.getElementById('subtitle');
+            const loading = document.getElementById('loading');
+            const btn = document.getElementById('changeBtn');
+            
+            loading.classList.add('active');
+            btn.disabled = true;
+            loveText.style.opacity = '0.5';
+            
+            try {
+                const translation = await translateText(lang.code);
+                
+                if (translation) {
+                    setTimeout(() => {
+                        loveText.textContent = translation;
+                        languageTag.textContent = `${lang.emoji} ${lang.name}`;
+                        subtitle.textContent = `and it means 'I Love You' in ${lang.name}`;
+                        
+                        loveText.style.opacity = '1';
+                        loveText.style.animation = 'none';
+                        setTimeout(() => {
+                            loveText.style.animation = 'textGlow 3s ease-in-out infinite';
+                        }, 10);
+                        
+                        languageTag.style.animation = 'none';
+                        setTimeout(() => {
+                            languageTag.style.animation = 'tagPop 0.5s ease both';
+                        }, 10);
+                        
+                        loading.classList.remove('active');
+                        btn.disabled = false;
+                    }, 200);
+                    
+                    createHeartBurst();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                loading.classList.remove('active');
+                btn.disabled = false;
+                loveText.style.opacity = '1';
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '❤️', '💘'];
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 15 + 18) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 1 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        function createHeartBurst() {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => createHeart(), i * 120);
+            }
+        }
+
+        function createSparkles() {
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(sparkle);
+            }
+        }
+
+        setInterval(createHeart, 500);
+
+        window.onload = () => {
+            createSparkles();
+            changeLanguage();
+        };
+    </script>
+</body>
+</html>
